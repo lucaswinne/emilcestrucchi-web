@@ -1,0 +1,207 @@
+# Configuración del panel de edición (Pages CMS: https://app.pagescms.org)
+# Describe qué partes del sitio puede editar Emilce desde el panel.
+
+media:
+  input: src/images
+  output: /images
+  categories: [image]
+  rename: safe
+  maxsize: 5MB
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: libros
+    label: Mis libros
+    icon: Book02
+    type: collection
+    path: src/libros
+    filename: "{primary}.md"
+    create:
+      label: Agregar libro
+    view:
+      primary: titulo
+      fields: [titulo, orden]
+      default: { sort: orden, order: desc }
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+        required: true
+        description: Como aparece en la lista de «Mis libros» y en la página del libro.
+      - name: orden
+        label: Orden en la lista
+        type: number
+        required: true
+        description: Los números más altos aparecen primero. Para que un libro nuevo quede primero, poné un número más alto que el del primer libro actual (mirá la lista de libros).
+      - name: portada
+        label: Tapa del libro
+        type: image
+        required: true
+        description: Una imagen de la tapa (JPG o PNG), vertical.
+      - name: extracto
+        label: Texto corto para «Mis libros»
+        type: rich-text
+        description: El párrafo que aparece debajo de la tapa en la página de inicio.
+        options:
+          media: false
+      - name: compra
+        label: Botones de compra (opcional)
+        type: object
+        list: true
+        description: Por ejemplo «Comprar online» con el link de la editorial, o «Comprar por WhatsApp».
+        fields:
+          - name: texto
+            label: Texto del botón
+            type: string
+          - name: url
+            label: Link
+            type: string
+      - name: body
+        label: Texto de la página del libro
+        type: rich-text
+      - name: subtitulo
+        label: Bajada debajo del título (opcional)
+        type: rich-text
+        options:
+          media: false
+      - name: titulo_pagina
+        label: Título distinto en la página del libro (opcional)
+        type: string
+        description: Solo si en la página del libro querés un título distinto al de la lista.
+      - name: imagen
+        label: Imagen más grande para la página del libro (opcional)
+        type: image
+        description: Si no ponés nada, se usa la tapa.
+      - name: boton
+        label: Texto del botón «Conocé más» (opcional)
+        type: string
+        description: Si lo dejás vacío dice «Conocé más».
+
+  - name: articulos
+    label: Artículos
+    icon: News
+    type: collection
+    path: src/articulos
+    filename: "{primary}.md"
+    create:
+      label: Agregar artículo
+    view:
+      primary: titulo
+      fields: [titulo, orden]
+      default: { sort: orden, order: desc }
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+        required: true
+      - name: orden
+        label: Orden en la lista
+        type: number
+        required: true
+        description: Los números más altos aparecen primero. Para que un artículo nuevo quede primero, poné un número más alto que el del primero actual.
+      - name: subtitulo
+        label: Bajada debajo del título (opcional)
+        type: rich-text
+        options:
+          media: false
+      - name: body
+        label: Texto del artículo
+        type: rich-text
+
+  - name: talleres
+    label: Taller de escritura
+    icon: PencilEdit02
+    type: file
+    path: src/paginas/emilce.md
+    operations: false
+    fields:
+      - { name: titulo, label: Título, type: string, required: true }
+      - { name: subtitulo, label: Frase debajo del título, type: string }
+      - { name: body, label: Texto de la página, type: rich-text }
+
+  - name: coaching
+    label: Tutorías / coaching
+    icon: UserGroup
+    type: file
+    path: src/paginas/coaching-literario.md
+    operations: false
+    fields:
+      - { name: titulo, label: Título, type: string, required: true }
+      - { name: subtitulo, label: Frase debajo del título, type: string }
+      - { name: body, label: Texto de la página, type: rich-text }
+
+  - name: sobre_mi
+    label: Sobre mí
+    icon: UserCircle
+    type: file
+    path: src/paginas/sobre-mi.md
+    operations: false
+    fields:
+      - { name: titulo, label: Título, type: string, required: true }
+      - { name: foto, label: Foto, type: image }
+      - { name: body, label: Texto, type: rich-text }
+
+  - name: testimonios
+    label: Testimonios
+    icon: Comment01
+    type: file
+    path: src/_data/testimonios.json
+    list: true
+    operations: false
+    fields:
+      - { name: texto, label: Testimonio, type: text, required: true }
+      - { name: autor, label: Nombre, type: string, required: true }
+
+  - name: inicio
+    label: Inicio (parte de arriba)
+    icon: Home01
+    type: file
+    path: src/_data/inicio.json
+    operations: false
+    fields:
+      - { name: titulo, label: Título grande, type: string, required: true }
+      - { name: frase, label: Frase debajo del título, type: string }
+      - { name: boton_texto, label: Texto del botón, type: string }
+      - name: boton_enlace
+        label: Link del botón
+        type: string
+        description: "Por ejemplo /emilce.html (taller), /coaching-literario.html o la página de un libro, como /moiko.html"
+      - { name: imagen, label: Imagen, type: image }
+      - name: imagen_texto
+        label: Descripción de la imagen
+        type: string
+        description: Lo que dice o muestra la imagen (para buscadores y personas con lectores de pantalla).
+
+  - name: contacto_pagina
+    label: Página de contacto
+    icon: Mail01
+    type: file
+    path: src/paginas/contacto.md
+    operations: false
+    fields:
+      - { name: titulo, label: Título, type: string, required: true }
+      - { name: subtitulo, label: Frase debajo del título, type: string }
+      - { name: body, label: Texto de la página, type: rich-text }
+
+  - name: datos_contacto
+    label: Datos de contacto y redes
+    icon: Call
+    type: file
+    path: src/_data/contacto.json
+    operations: false
+    fields:
+      - { name: email, label: Email, type: string, required: true }
+      - name: whatsapp_visible
+        label: WhatsApp (como se muestra)
+        type: string
+        description: Por ejemplo 115-717-7425
+      - name: whatsapp_numero
+        label: WhatsApp (número completo para el link)
+        type: string
+        description: Con código de país y sin espacios ni guiones. Por ejemplo 5491157177425
+      - { name: instagram, label: Instagram (link), type: string }
+      - { name: facebook, label: Facebook (link), type: string }
+      - { name: linkedin, label: LinkedIn (link), type: string }

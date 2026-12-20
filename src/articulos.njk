@@ -1,0 +1,15 @@
+---
+layout: base.njk
+permalink: /articulos.html
+titulo: Artículos
+---
+<section class="encabezado">
+  <div class="wrap wrap--texto"><h1>Artículos</h1></div>
+</section>
+<div class="wrap wrap--texto">
+  <ul class="lista-articulos">
+    {%- for a in collections.articulos %}
+    <li><a href="{{ a.url }}"><span class="lista-articulos__titulo">{{ a.data.titulo }}</span><span class="lista-articulos__resumen">{{ a.content | textoPlano | recortar(170) }}</span></a></li>
+    {%- endfor %}
+  </ul>
+</div>

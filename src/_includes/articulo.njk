@@ -1,0 +1,18 @@
+---
+layout: base.njk
+seccion: Artículos
+---
+<section class="encabezado">
+  <div class="wrap wrap--texto">
+    <p class="encabezado__volanta"><a href="/articulos.html">Artículos</a></p>
+    <h1>{{ titulo }}</h1>
+    {%- if subtitulo %}<div class="encabezado__bajada">{{ subtitulo | md | safe }}</div>{% endif %}
+  </div>
+</section>
+<article class="wrap wrap--texto prosa articulo">
+  {%- if imagen %}<img class="articulo__imagen" src="{{ imagen }}" alt="">{% endif %}
+  {{ content | safe }}
+</article>
+<div class="wrap wrap--texto">
+  <p class="volver"><a class="enlace-flecha enlace-flecha--atras" href="/articulos.html">Todos los artículos</a></p>
+</div>

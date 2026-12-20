@@ -1,0 +1,96 @@
+{%- set tituloPagina = (titulo_pagina or titulo) -%}
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if tituloPagina and page.url != "/" %}{{ tituloPagina | textoPlano }} | {% endif %}{{ config.titulo_sitio }}{% if page.url == "/" %} | Narradora y poeta{% endif %}</title>
+<meta name="description" content="{{ (descripcion or config.descripcion) | textoPlano | recortar(160) }}">
+<link rel="canonical" href="{{ config.url }}{{ '/index.html' if page.url == '/' else page.url }}">
+<meta property="og:title" content="{{ (tituloPagina or config.titulo_sitio) | textoPlano }}">
+<meta property="og:description" content="{{ (descripcion or config.descripcion) | textoPlano | recortar(160) }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ config.url }}{{ page.url }}">
+{%- set ogImagen = imagen or portada or foto or "/images/talleres-slider.jpg" %}
+<meta property="og:image" content="{{ config.url }}{{ ogImagen }}">
+<link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+<link rel="preload" href="/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/estilos.css">
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','{{ config.gtm_id }}');</script>
+<!-- End Google Tag Manager -->
+
+{%- if config.meta_pixel_id %}
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '{{ config.meta_pixel_id }}');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id={{ config.meta_pixel_id }}&ev=PageView&noscript=1"></noscript>
+<!-- End Meta Pixel -->
+{%- endif %}
+</head>
+<body class="{{ claseBody or '' }}">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ config.gtm_id }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<header class="cabecera">
+  <div class="wrap cabecera__interior">
+    <a class="logo" href="/" aria-label="Emilce Strucchi, inicio"><img src="/images/logo.png" alt="Emilce Strucchi" width="175" height="57"></a>
+    <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu-principal">
+      <span class="menu-boton__barras" aria-hidden="true"></span><span class="menu-boton__texto">Menú</span>
+    </button>
+    <nav id="menu-principal" class="menu" aria-label="Principal">
+      <ul>
+        {%- set items = [
+          ["/", "Inicio"],
+          ["/emilce.html", "Taller de escritura a medida"],
+          ["/coaching-literario.html", "Tutorías / coaching literario"],
+          ["/#mislibros", "Mis libros"],
+          ["/#acercademi", "Sobre mí"],
+          ["/articulos.html", "Artículos"],
+          ["/contacto.html", "Contacto"]
+        ] %}
+        {%- for item in items %}
+        <li><a href="{{ item[0] }}"{% if page.url == item[0] or (seccion and seccion == item[1]) %} aria-current="page"{% endif %}>{{ item[1] }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+{{ content | safe }}
+</main>
+
+<footer class="pie">
+  <div class="wrap pie__interior">
+    <img class="pie__logo" src="/images/logo.png" alt="Emilce Strucchi" width="140" height="46" loading="lazy">
+    <ul class="redes">
+      <li><a href="{{ contacto.instagram }}" aria-label="Instagram">{% include "iconos/instagram.svg" %}</a></li>
+      <li><a href="{{ contacto.facebook }}" aria-label="Facebook">{% include "iconos/facebook.svg" %}</a></li>
+      <li><a href="{{ contacto.linkedin }}" aria-label="LinkedIn">{% include "iconos/linkedin.svg" %}</a></li>
+      <li><a href="/contacto.html" aria-label="Correo electrónico">{% include "iconos/mail.svg" %}</a></li>
+      <li><a href="{{ contacto.whatsapp_numero | whatsapp }}" aria-label="WhatsApp">{% include "iconos/whatsapp.svg" %}</a></li>
+    </ul>
+    <p class="pie__datos"><a href="mailto:{{ contacto.email }}">{{ contacto.email }}</a> · <a href="{{ contacto.whatsapp_numero | whatsapp }}">{{ contacto.whatsapp_visible }}</a></p>
+  </div>
+</footer>
+
+<script src="/js/sitio.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+---
+layout: base.njk
+---
+<section class="encabezado">
+  <div class="wrap">
+    <h1>{{ titulo }}</h1>
+    {%- if subtitulo %}<p class="encabezado__bajada">{{ subtitulo }}</p>{% endif %}
+  </div>
+</section>
+
+<div class="wrap pagina{% if testimoniosVisibles %} pagina--con-lateral{% endif %}">
+  <article class="prosa">
+    {{ content | safe }}
+  </article>
+  <aside class="lateral">
+    {%- if testimoniosVisibles %}
+    <h2 class="lateral__titulo">Testimonios</h2>
+    {%- for t in testimonios %}
+    <figure class="testimonio">
+      <blockquote>“{{ t.texto }}”</blockquote>
+      <figcaption>{{ t.autor }}</figcaption>
+    </figure>
+    {%- endfor %}
+    {%- endif %}
+    <div class="lateral__redes">
+      <a class="boton boton--contorno" href="{{ contacto.facebook }}">Seguí todas las novedades en Facebook</a>
+      <a class="boton boton--contorno" href="{{ contacto.instagram }}">Seguí todas las novedades en Instagram</a>
+      {%- if page.fileSlug == "contacto" %}
+      <a class="boton" href="{{ contacto.whatsapp_numero | whatsapp }}">Contacto por WhatsApp</a>
+      {%- else %}
+      <a class="boton" href="#formulario">Contacto</a>
+      {%- endif %}
+    </div>
+  </aside>
+</div>
+
+{% include "formulario.njk" %}

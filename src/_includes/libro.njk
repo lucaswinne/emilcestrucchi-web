@@ -1,0 +1,44 @@
+---
+layout: base.njk
+seccion: Mis libros
+---
+{%- set libroFormulario = titulo_pagina or titulo %}
+{%- set motivoFormulario = "Compra de un libro" %}
+<section class="encabezado">
+  <div class="wrap">
+    <p class="encabezado__volanta"><a href="/#mislibros">Mis libros</a></p>
+    <h1>{{ titulo_pagina or titulo }}</h1>
+    {%- if subtitulo %}<div class="encabezado__bajada">{{ subtitulo | md | safe }}</div>{% endif %}
+  </div>
+</section>
+
+<div class="wrap libro">
+  <div class="libro__tapa">
+    <img src="{{ imagen or portada }}" alt="Tapa de {{ titulo_pagina or titulo }}">
+    {%- if compra and compra.length %}
+    <div class="libro__compra">
+      {%- for c in compra %}
+      <a class="boton" href="{{ c.url }}">{{ c.texto }}</a>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </div>
+  <article class="prosa libro__texto">
+    {{ content | safe }}
+  </article>
+</div>
+
+{% include "formulario.njk" %}
+
+{%- set otros = collections.libros | otrosLibros(page.url, 4) %}
+<section class="bloque otros-libros" aria-labelledby="otros-titulo">
+  <div class="wrap">
+    <h2 id="otros-titulo">Más libros</h2>
+    <ul class="otros-libros__lista">
+      {%- for l in otros %}
+      <li><a href="{{ l.url }}"><img src="{{ l.data.portada }}" alt="" loading="lazy"><span>{{ l.data.titulo }}</span></a></li>
+      {%- endfor %}
+    </ul>
+    <p><a class="enlace-flecha" href="/#mislibros">Ver todos los libros</a></p>
+  </div>
+</section>

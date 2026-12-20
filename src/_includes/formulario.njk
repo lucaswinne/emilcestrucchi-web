@@ -1,0 +1,45 @@
+<section id="formulario" class="bloque bloque--menta formulario-bloque" aria-labelledby="formulario-titulo">
+  <div class="wrap wrap--angosto">
+    <h2 id="formulario-titulo" class="formulario-bloque__titulo">Formulario de contacto</h2>
+    <p class="formulario-bloque__alternativas">También por mail a <a href="mailto:{{ contacto.email }}">{{ contacto.email }}</a> o por WhatsApp al <a href="{{ contacto.whatsapp_numero | whatsapp }}">{{ contacto.whatsapp_visible }}</a></p>
+    <form class="formulario" action="https://api.web3forms.com/submit" method="POST" data-formulario novalidate>
+      <input type="hidden" name="access_key" value="{{ config.web3forms_key }}">
+      <input type="hidden" name="subject" value="Nuevo mensaje desde emilcestrucchi.com.ar">
+      <input type="hidden" name="from_name" value="Sitio emilcestrucchi.com.ar">
+      <input type="hidden" name="pagina" value="{{ page.url }}">
+      {%- if libroFormulario %}<input type="hidden" name="libro" value="{{ libroFormulario }}">{% endif %}
+      <input type="checkbox" name="botcheck" class="oculto" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="formulario__fila">
+        <div class="campo">
+          <label for="f-nombre">Nombre</label>
+          <input id="f-nombre" name="nombre" type="text" autocomplete="name" required>
+        </div>
+        <div class="campo">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+        </div>
+      </div>
+      <div class="formulario__fila">
+        <div class="campo">
+          <label for="f-telefono">Teléfono <span class="opcional">(opcional)</span></label>
+          <input id="f-telefono" name="telefono" type="tel" autocomplete="tel">
+        </div>
+        <div class="campo">
+          <label for="f-motivo">Consulta sobre</label>
+          <select id="f-motivo" name="motivo">
+            {%- set motivos = ["Taller de escritura", "Tutorías / coaching literario", "Compra de un libro", "Otro"] %}
+            {%- for m in motivos %}
+            <option{% if m == motivoFormulario %} selected{% endif %}>{{ m }}</option>
+            {%- endfor %}
+          </select>
+        </div>
+      </div>
+      <div class="campo">
+        <label for="f-mensaje">Mensaje</label>
+        <textarea id="f-mensaje" name="mensaje" rows="5" required>{% if libroFormulario %}Hola Emilce, me interesa el libro «{{ libroFormulario }}».{% endif %}</textarea>
+      </div>
+      <button class="boton boton--grande" type="submit">Enviar</button>
+      <p class="formulario__estado" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>

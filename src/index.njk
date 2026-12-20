@@ -1,0 +1,53 @@
+---
+layout: base.njk
+permalink: /
+claseBody: inicio
+---
+{%- set sobreMi = collections.paginas | pagina("sobre-mi") %}
+<section class="portada">
+  <div class="wrap portada__interior">
+    <div class="portada__texto">
+      <h1>{{ inicio.titulo }}</h1>
+      {%- if inicio.frase %}<p class="portada__frase">{{ inicio.frase }}</p>{% endif %}
+      {%- if inicio.boton_texto %}<p><a class="boton boton--grande" href="{{ inicio.boton_enlace }}">{{ inicio.boton_texto }}</a></p>{% endif %}
+    </div>
+    {%- if inicio.imagen %}
+    <a class="portada__imagen" href="{{ inicio.boton_enlace or '/emilce.html' }}">
+      <img src="{{ inicio.imagen }}" alt="{{ inicio.imagen_texto }}" width="1250" height="356">
+    </a>
+    {%- endif %}
+  </div>
+</section>
+
+<section id="mislibros" class="bloque libros" aria-labelledby="libros-titulo">
+  <div class="wrap">
+    <h2 id="libros-titulo" class="titulo-seccion">Mis libros</h2>
+    <ul class="libros__grilla">
+      {%- for libro in collections.libros %}
+      <li class="tarjeta-libro">
+        <a class="tarjeta-libro__tapa" href="{{ libro.url }}" tabindex="-1" aria-hidden="true"><img src="{{ libro.data.portada }}" alt="" loading="lazy"></a>
+        <h3 class="tarjeta-libro__titulo"><a href="{{ libro.url }}">{{ libro.data.titulo }}</a></h3>
+        <div class="tarjeta-libro__extracto">{{ libro.data.extracto | md | safe }}</div>
+        <div class="tarjeta-libro__botones">
+          <a class="boton boton--suave" href="{{ libro.url }}">{{ libro.data.boton or "Conocé más" }}</a>
+          {%- for c in libro.data.compra %}
+          <a class="boton boton--suave" href="{{ c.url }}">{{ c.texto }}</a>
+          {%- endfor %}
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+{%- if sobreMi %}
+<section id="acercademi" class="bloque sobre-mi" aria-labelledby="sobre-titulo">
+  <div class="wrap sobre-mi__interior">
+    <img class="sobre-mi__foto" src="{{ sobreMi.data.foto }}" alt="Emilce Strucchi" width="267" height="263" loading="lazy">
+    <div class="prosa">
+      <h2 id="sobre-titulo" class="titulo-seccion">{{ sobreMi.data.titulo }}</h2>
+      {{ sobreMi.content | safe }}
+    </div>
+  </div>
+</section>
+{%- endif %}
