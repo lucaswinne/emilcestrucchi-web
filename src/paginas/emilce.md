@@ -1,8 +1,7 @@
 ---
-titulo: "Taller de escritura."
-subtitulo: "Ustedes tienen la palabra."
+titulo: Taller de escritura.
+subtitulo: Ustedes tienen la palabra.
 ---
-
 ## Encuentros de escritura expresiva
 
 *Palabra que nos abrazas*
@@ -23,8 +22,8 @@ En definitiva: **USTEDES TIENEN LA PALABRA.**
 
 ### Consultar horarios disponibles. Abierta la inscripción.
 
-- Consultar por mail a [hola.emilcestrucchi@gmail.com](mailto:hola.emilcestrucchi@gmail.com),\
-  al [115-717-7425](https://wa.me/5491157177425) o por el [formulario](#formulario) de esta página.
+- Consultar por mail a [hola.emilcestrucchi@gmail.com](mailto:hola.emilcestrucchi@gmail.com),  
+al [115-717-7425](https://wa.me/5491157177425) o por el [formulario](#formulario) de esta página.
 
 ---
 
@@ -32,7 +31,7 @@ En definitiva: **USTEDES TIENEN LA PALABRA.**
 
 ### Acompañamiento y guía para concretar tu proyecto literario.
 
-- Horario a coordinar.
+- Horarios a coordinar.
 
 ---
 
