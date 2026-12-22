@@ -226,6 +226,7 @@ hr { border: 0; border-top: 1px solid var(--linea); margin: 2.5em 0; }
 .prosa li::marker { color: var(--verde-medio); }
 .prosa img { border-radius: 8px; margin: 1.5em 0; }
 .prosa a { word-break: break-word; }
+.prosa ins { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; background: none; }
 
 /* ---------- Página de libro ---------- */
 .libro { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); padding: clamp(2.5rem, 5vw, 4rem) 0; align-items: start; }

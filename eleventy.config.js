@@ -1,4 +1,5 @@
 import { HtmlBasePlugin } from "@11ty/eleventy";
+import markdownItIns from "markdown-it-ins";
 
 export default function (eleventyConfig) {
   eleventyConfig.addPlugin(HtmlBasePlugin);
@@ -14,6 +15,7 @@ export default function (eleventyConfig) {
   let md;
   eleventyConfig.amendLibrary("md", (lib) => {
     lib.set({ html: true, typographer: false });
+    lib.use(markdownItIns); // subrayado del panel: ++texto++
     md = lib;
   });
   eleventyConfig.addFilter("md", (texto) => (texto ? md.render(String(texto)) : ""));

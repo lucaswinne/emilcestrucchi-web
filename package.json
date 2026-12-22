@@ -11,5 +11,8 @@
     "@11ty/eleventy": "^3.1.2",
     "sharp": "^0.35.6"
   },
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "markdown-it-ins": "^4.0.0"
+  }
 }
