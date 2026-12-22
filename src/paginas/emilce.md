@@ -8,8 +8,8 @@ subtitulo: Ustedes tienen la palabra.
 
 Siempre, y en tiempos de tanta incertidumbre aún más, la escritura es construcción creativa, herramienta, refugio. Y también puede ser una distracción. Propongo encuentros grupales online y de frecuencia semanal.
 
-***Formato:***   
-++Virtual++: Encuentros semanales de una hora y media.  
+***Formato:***  
+++Virtual++: Encuentros semanales de una hora y media por Google Meet.  
 ++Presencial++: Encuentros quincenales de dos horas.  
 Grupos reducidos.
 
