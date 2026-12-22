@@ -27,7 +27,7 @@
         <div class="campo">
           <label for="f-motivo">Consulta sobre</label>
           <select id="f-motivo" name="motivo">
-            {%- set motivos = ["Taller de escritura", "Tutorías / coaching literario", "Compra de un libro", "Otro"] %}
+            {%- set motivos = ["Taller de escritura", "Tutorías / acompañamiento literario", "Compra de un libro", "Otro"] %}
             {%- for m in motivos %}
             <option{% if m == motivoFormulario %} selected{% endif %}>{{ m }}</option>
             {%- endfor %}

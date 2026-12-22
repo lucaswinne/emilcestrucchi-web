@@ -133,7 +133,7 @@ hr { border: 0; border-top: 1px solid var(--linea); margin: 2.5em 0; }
 .menu-boton[aria-expanded="true"] .menu-boton__barras::before { transform: translateY(6px) rotate(45deg); }
 .menu-boton[aria-expanded="true"] .menu-boton__barras::after { transform: translateY(-6px) rotate(-45deg); }
 
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .menu-boton { display: inline-flex; }
   .menu {
     position: absolute; left: 0; right: 0; top: 100%;

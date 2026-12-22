@@ -123,7 +123,7 @@ content:
       - { name: body, label: Texto de la página, type: rich-text }
 
   - name: coaching
-    label: Tutorías / coaching
+    label: Tutorías / acompañamiento
     icon: UserGroup
     type: file
     path: src/paginas/coaching-literario.md
